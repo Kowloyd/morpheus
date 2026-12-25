@@ -1,0 +1,38 @@
+# Builds and tests MORPHOS on every platform. Finished plugins appear under Actions > run > Artifacts.
+name: build
+on: workflow_dispatch        # manual only: nothing builds on push
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Windows-x64, os: windows-latest, flags: "" }
+          - { name: macOS-Universal, os: macos-latest, flags: '-DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"' }
+          - { name: Linux-x64, os: ubuntu-22.04, flags: "" }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Linux packages
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libasound2-dev libx11-dev libxext-dev libxrandr-dev libxinerama-dev libxcursor-dev libfreetype-dev libfontconfig1-dev libgl1-mesa-dev xvfb
+      - name: Configure
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release ${{ matrix.flags }}
+      - name: Build
+        run: cmake --build build --config Release --parallel 4
+      - name: Test
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Linux" ]; then xvfb-run -a ctest --test-dir build -C Release --output-on-failure
+          else ctest --test-dir build -C Release --output-on-failure; fi
+      - name: Sign for local use (macOS)
+        if: runner.os == 'macOS'
+        run: find build/MORPHOS_artefacts/Release -maxdepth 2 \( -name "*.vst3" -o -name "*.component" -o -name "*.app" \) -exec codesign --force --deep -s - {} \;
+      - name: Collect
+        shell: bash
+        run: |
+          mkdir -p out && cp -R build/MORPHOS_artefacts/Release/VST3 build/MORPHOS_artefacts/Release/Standalone out/
+          if [ -d build/MORPHOS_artefacts/Release/AU ]; then cp -R build/MORPHOS_artefacts/Release/AU out/; fi
+          tar -czf MORPHOS-${{ matrix.name }}.tar.gz -C out .
+      - uses: actions/upload-artifact@v4
+        with: { name: "MORPHOS-${{ matrix.name }}", path: "MORPHOS-${{ matrix.name }}.tar.gz" }
