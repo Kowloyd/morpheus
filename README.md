@@ -47,7 +47,7 @@ Na macOS-u build sa GitHub-a nije notarizovan od Apple-a: ako ga sistem blokira,
 ctest --test-dir build -C Release --output-on-failure
 ```
 
-- `MorphosEngineTests` - 27 grupa: tačnost visine, aliasing, stabilnost, kontinuitet morpha, glasovi, MIDI, MPE, sekvencer, efekti, alokacije u audio niti, šest sample rate-ova.
+- `MorphosEngineTests` - 28 grupa: tačnost visine, aliasing, stabilnost, kontinuitet morpha, glasovi, MIDI, MPE, sekvencer, efekti, alokacije u audio niti, šest sample rate-ova.
 - `MorphosPresetTests` - renderuje svih 208 preseta; provjerava nivo, vrhove i međusobnu različitost. `--bench` mjeri CPU, `--wav folder -1` snima po jedan preset iz svake kategorije.
 - `MorphosPluginTests` - stanje projekta, preseti, MIDI Learn, mono/stereo, sve stranice GUI-ja; `--vst3 putanja` učitava gotov VST3 kroz pravi host.
 

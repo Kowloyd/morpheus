@@ -122,8 +122,9 @@ public:
         if (grnAudible) {
             GrainParams p; p.src = gs; p.mode = (int) G (GrnMode); p.hz = base; p.size = std::clamp (G (GrnSize) * std::exp2 (4 * m[MdGrnSize] + 3 * X * G (XSize)), 4.0f, 600.0f); p.dens = std::clamp (G (GrnDens) * std::exp2 (4 * m[MdGrnDens] + 3 * X * G (XDens)), 0.5f, 300.0f);
             p.pitch = std::clamp (G (GrnPitch) + 24 * m[MdGrnPitch], -36.0f, 36.0f); p.pos = clamp01 (G (GrnPos) + m[MdGrnPos] + cplx * 0.3f * wander (0.33f, 8)); p.jit = clamp01 (G (GrnJit) + xc * 0.5f); p.spread = G (GrnSpread); p.rnd = clamp01 (G (GrnRand) + X * G (XRand)); p.win = G (GrnWin); p.fb = G (GrnFb); p.dir = G (GrnDir); p.tex = clamp01 (G (GrnTex) + xc * 0.4f + tb * 0.3f);
+            // Always filled: after a switch to Internal the engine still fades out the previous source.
             float mono[3][kChunk]; const int map[3] = { 0, 1, 3 }; const float* ext[3]; bool have[3];
-            for (int k = 0; k < 3; ++k) { const int e = map[k]; have[k] = run[e]; ext[k] = mono[k]; if (gs) for (int i = 0; i < n; ++i) mono[k][i] = 0.5f * c.engineGain[e] * (L[e][i] + R[e][i]); }
+            for (int k = 0; k < 3; ++k) { const int e = map[k]; have[k] = run[e]; ext[k] = mono[k]; for (int i = 0; i < n; ++i) mono[k][i] = 0.5f * c.engineGain[e] * (L[e][i] + R[e][i]); }
             grn.render (p, c.sr, ext, have, env, amp.st != Adsr::Idle && env > 0.003f, c.grainBudget, L[2], R[2], n);
         }
         // --- gains -------------------------------------------------------------------------
