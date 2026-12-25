@@ -43,4 +43,4 @@ jobs:
           if [ -d build/MORPHOS_artefacts/Release/AU ]; then cp -R build/MORPHOS_artefacts/Release/AU out/; fi
           tar -czf MORPHOS-${{ matrix.name }}.tar.gz -C out .
       - uses: actions/upload-artifact@v4
-        with: { name: "MORPHOS-${{ matrix.name }}", path: "MORPHOS-${{ matrix.name }}.tar.gz" }
+        with: { name: "MORPHOS-${{ matrix.name }}", path: "${{ runner.os == 'Windows' && 'out' || format('MORPHOS-{0}.tar.gz', matrix.name) }}" }
