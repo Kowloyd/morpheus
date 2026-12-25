@@ -11,7 +11,7 @@ Nema semplova, nema mrežnih servisa. DSP jezgro (`MorphosCore`) ne zavisi ni od
 ## Najlakši način: gotovi fajlovi bez instaliranja kompajlera
 
 1. Kod je već na GitHub-u, pa ne treba ništa pripremati.
-2. Otvori karticu **Actions**, izaberi `build` pa **Run workflow**. Build se nikad ne pokreće sam, ni pri slanju koda.
+2. Otvori karticu **Actions**, izaberi `build`, zatim **Run workflow** i sistem. Build se nikad ne pokreće sam, ni pri slanju koda.
 3. U dnu te stranice, pod **Artifacts**, preuzmi verziju za svoj sistem.
 
 ## Kompajliranje na računaru
